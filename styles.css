@@ -171,7 +171,14 @@ button {
   display: flex;
   align-items: center;
 }
-
+.search-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--espresso);
+  margin-left: -0.25rem;
+  white-space: nowrap;
+}
 .search-icon {
   position: absolute;
   left: 0.75rem;
@@ -1286,4 +1293,10 @@ button {
   .modal-image-wrap {
     min-height: 230px;
   }
+}
+.hidden {
+    display: none !important;
+}
+#openCartBtn {
+  display: none !important;
 }
