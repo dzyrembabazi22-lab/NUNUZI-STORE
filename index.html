@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nunuzi — Luxury Goods &amp; Curated Objects</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- Top Announcement Bar -->
+  <div class="announcement-bar">
+    Complimentary White-Glove Delivery on Orders Over $250 &bull; Nunuzi
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-logo" id="brandReset">
+        <span class="brand-main">Nunuzi</span>
+      </a>
+
+      <nav class="nav-tabs desktop-nav" aria-label="Product Categories">
+        <button class="nav-tab active" data-category="All" type="button">All Objects</button>
+        <button class="nav-tab" data-category="Leather & Travel" type="button">Leather &amp; Travel</button>
+        <button class="nav-tab" data-category="Timepieces & Audio" type="button">Timepieces &amp; Audio</button>
+        <button class="nav-tab" data-category="Home & Living" type="button">Home &amp; Living</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.35" y2="16.35"></line>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Search Nunuzi..."
+            aria-label="Search products"
+          />
+          <button id="clearSearchBtn" class="clear-search-btn hidden" type="button" aria-label="Clear search">&times;</button>
+        </div>
+
+        <button id="headerCheckoutBtn" class="header-checkout-btn" type="button">
+          Checkout
+        </button>
+
+        <button id="openCartBtn" class="cart-btn" type="button" aria-label="Open shopping cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path d="M6 7h12l1 13H5L6 7z"></path>
+            <path d="M9 7V5a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span class="cart-label">cart</span>
+          <span id="cartBadge" class="cart-badge">0</span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="nav-tabs mobile-nav" aria-label="Mobile Product Categories">
+      <button class="nav-tab active" data-category="All" type="button">All Objects</button>
+      <button class="nav-tab" data-category="Leather & Travel" type="button">Leather &amp; Travel</button>
+      <button class="nav-tab" data-category="Timepieces & Audio" type="button">Timepieces &amp; Audio</button>
+      <button class="nav-tab" data-category="Home & Living" type="button">Home &amp; Living</button>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="top" class="hero-section">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">Nunuzi Collection &bull; 2026</span>
+        <h1 class="hero-title">
+          Crafted in <em>Shadow,</em> Warmed by Heritage.
+        </h1>
+        <p class="hero-subtitle">
+          Heirloom leather goods, precision timepieces &amp; audio, and curated home objects—ready to add to your cart with unlimited quantities.
+        </p>
+        <div class="hero-cta-row">
+          <a href="#catalog" class="btn btn-maroon">Shop All Categories</a>
+          <button id="heroQuickViewBtn" class="btn btn-outline-gold" type="button">View Featured Piece</button>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-frame">
+          <img
+            src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=1100&q=85"
+            alt="Saddle Leather Weekender cart"
+            class="hero-img"
+          />
+          <div class="hero-caption-card">
+            <span class="caption-tag">Signature Piece</span>
+            <h3>Saddle Leather Weekender</h3>
+            <p>$680.00 &bull; Leather &amp; Travel</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Jump Strip -->
+  <section class="category-strip">
+    <div class="container category-cards">
+      <button class="category-card" data-jump-category="Leather & Travel" type="button">
+        <img
+          src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=700&q=80"
+          alt="Leather and Travel"
+        />
+        <div class="category-card-overlay">
+          <span class="cat-eyebrow">01 / Leather &amp; Travel</span>
+          <h3>Leather &amp; Travel</h3>
+        </div>
+      </button>
+
+      <button class="category-card" data-jump-category="Timepieces & Audio" type="button">
+        <img
+          src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80"
+          alt="Timepieces and Audio"
+        />
+        <div class="category-card-overlay">
+          <span class="cat-eyebrow">02 / Timepieces &amp; Audio</span>
+          <h3>Timepieces &amp; Audio</h3>
+        </div>
+      </button>
+
+      <button class="category-card" data-jump-category="Home & Living" type="button">
+        <img
+          src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=700&q=80"
+          alt="Home and Living"
+        />
+        <div class="category-card-overlay">
+          <span class="cat-eyebrow">03 / Home &amp; Living</span>
+          <h3>Home &amp; Living</h3>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- Main Catalog: Items Placed Directly Under Each Category -->
+  <main id="catalog" class="catalog-section">
+    <div class="toolbar-controls">
+          <span id="resultsCount" class="results-count">18 pieces</span>
+
+          <label for="categoryFilter" class="sr-only">Filter by category</label>
+          <select id="categoryFilter" class="sort-select">
+            <option value="all">All Categories</option>
+            <option value="Leather & Travel">Leather &amp; Travel</option>
+            <option value="Timepieces & Audio">Timepieces &amp; Audio</option>
+            <option value="Home & Living">Home &amp; Living</option>
+          </select>
+
+          <label for="maxPriceFilter" class="sr-only">Maximum price</label>
+          <select id="maxPriceFilter" class="sort-select">
+            <option value="Infinity">Any Price</option>
+            <option value="300">Under $300</option>
+            <option value="500">Under $500</option>
+            <option value="800">Under $800</option>
+            <option value="1200">Under $1,200</option>
+          </select>
+
+          <label for="sortSelect" class="sr-only">Sort products</label>
+          <select id="sortSelect" class="sort-select">
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Highest Rated</option>
+          </select>
+
+          <button id="toolbarCheckoutBtn" class="btn btn-maroon toolbar-checkout-btn" type="button">
+            cart (<span id="cartCount">0</span>)
+          </button>
+        </div>
+
+        <!-- CATEGORY 1: LEATHER & TRAVEL -->
+        <section class="category-block" aria-label="Leather & Travel">
+          <div class="category-block-header">
+            <h3 class="category-block-title">Leather &amp; Travel</h3>
+            <span class="category-block-count">6 items</span>
+          </div>
+          <div class="product-grid">
+            <article class="product-card" data-category="Leather & Travel">
+              <div class="product-media">
+                <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85" alt="Saddle Leather Weekender" />
+                <span class="product-badge">Signature</span>
+                <button class="quick-view-trigger" data-quick-view="1" type="button">Quick View</button>
+              </div>
+              <div class="product-body">
+                <div class="product-top-row">
+                  <span class="product-category">Leather &amp; Travel</span>
+                  <span class="product-rating"><span class="star-gold">&#9733;</span> 4.9</span>
+                </div>
+                <h3 class="product-title">Saddle Leather Weekender</h3>
+                <p class="product-excerpt">Hand-burnished full-grain leather duffel with solid brushed brass hardware.</p>
+                <div class="product-footer">
+                  <span class="product-price">$680.00</span>
+                  <button class="add-btn" data-add-id="1" type="button"><span class="add-symbol">+</span> Add to cart</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-category="Leather & Travel">
+              <div class="product-media">
+                <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85" alt="Heritage Silk Foulard Scarf" />
+                <span class="product-badge">New Arrival</span>
+                <button class="quick-view-trigger" data-quick-view="8" type="button">Quick View</button>
+              </div>
+              <div class="product-body">
+                <div class="product-top-row">
+                  <span class="product-category">Leather &amp; Travel</span>
+                  <span class="product-rating"><span class="star-gold">&#9733;</span> 4.9</span>
+                </div>
+                <h3 class="product-title">Heritage Silk Foulard Scarf</h3>
+                <p class="product-excerpt">Hand-rolled silk twill printed in maroon, cream, and antique gold motifs.</p>
+                <div class="product-footer">
+                  <span class="product-price">$230.00</span>
+                  <button class="add-btn" data-add-id="8" type="button"><span class="add-symbol">+</span> Add to cart</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-category="Leather & Travel">
+              <div class="product-media">
+                <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85" alt="Cognac Structured Tote cart" />
+                <span class="product-badge">Nunuzi Classic</span>
+                <button class="quick-view-trigger" data-quick-view="10" type="button">Quick View</button>
+              </div>
+              <div class="product-body">
+                <div class="product-top-row">
+                  <span class="product-category">Leather &amp; Travel</span>
+                  <span class="product-rating"><span class="star-gold">&#9733;</span> 4.8</span>
+                </div>
+                <h3 class="product-title">Cognac Structured Tote cart</h3>
+                <p class="product-excerpt">Architectural everyday tote in rich cognac calfskin with suede interior.</p>
+                <div class="product-footer">
+                  <span class="product-price">$590.00</span>
+                  <button class="add-btn" data-add-id="10" type="button"><span class="add-symbol">+</span> Add to cart</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-category="Leather & Travel">
+              <div class="product-media">
+                <img src="https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=85" alt="Espresso Leather Passport & Folio Case" />
+                <span class="product-badge">Travel Essential</span>
+                <button class="quick-view-trigger" data-quick-view="11" type="button">Quick View</button>
+              </div>
+              <div class="product-body">
+                <div class="product-top-row">
+                  <span class="product-category">Leather &amp; Travel</span>
+                  <span class="product-rating"><span class="star-gold">&#9733;</span> 4.7</span>
+                </div>
+                <h3 class="product-title">Espresso Leather Passport &amp; Folio Case</h3>
+                <p class="product-excerpt">Slim travel organizer crafted from dark espresso leather with gold-foil accents.</p>
+                <div class="product-footer">
+                  <span class="product-price">$195.00</span>
+                  <button class="add-btn" data-add-id="11" type="button"><span class="add-symbol">+</span> Add to cart</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-category="Leather & Travel">
+              <div class="product-media">
+                <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85" alt="Bridle Leather Garment Valet" />
+                <span class="product-badge">New Arrival</span>
+                <button class="quick-view-trigger" data-quick-view="16" type="button">Quick View</button>
+              </div>
+              <div class="product-body">
+                <div class="product-top-row">
+                  <span class="product-category">Leather &amp; Travel</span>
+                  <span class="product-rating"><span class="star-gold">&#9733;</span> 4.8</span>
+                </div>
+                <h3 class="product-title">Bridle Leather Garment Valet</h3>
+                <p class="product-excerpt">Structured travel garment carrier in rich bridle hide with brass hanger hook.</p>
+                <div class="product-footer">
+                  <span class="product-price">$740.00</span>
+                  <button class="add-btn" data-add-id="16" type="button"><span class="add-symbol">+</span> Add to cart</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-category="Leather & Travel">
+              <div class="product-media">
+                <img src="https://images.unsplash.com/photo-1547949003-9792a18a2601?auto=format&fit=crop&w=900&q=85" alt="Obsidian Dopp & Grooming Roll" />
+                <span class="product-badge">Nunuzi Favorite</span>
+                <button class="quick-view-trigger" data-quick-view="19" type="button">Quick View</button>
+              </div>
+              <div class="product-body">
+                <div class="product-top-row">
+                  <span class="product-category">Leather &amp; Travel</span>
+                  <span class="product-rating"><span class="star-gold">&#9733;</span> 4.8</span>
+                </div>
+                <h3 class="product-title">Obsidian Dopp &amp; Grooming Roll</h3>
+                <p class="product-excerpt">Water-resistant lined travel pouch in dark espresso leather with brass clasp.</p>
+                <div class="product-footer">
+                  <span class="product-price">$260.00</span>
+                  <button class="add-btn" data-add-id="19" type="button"><span class="add-symbol">+</span> Add to cart</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- CATEGORY 2: TIMEPIECES & AUDIO -->
+        <section class="category-block" aria-label="Timepieces & Audio">
+          <div class="category-block-header">
+            <h3 class="category-block-title">Timepieces &amp; Audio</h3>
+            <span class="category-block-count">6 items</span>
+          </div>
+          <div class="product-grid">
+            <article class="product-card" data-category="Timepieces & Audio">
+              <div class="product-media">
+                <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=85" alt="Meridian Chronograph Watch" />
+                <span class="product-badge">Limited Edition</span>
+                <button class="quick-view-trigger" data-quick-view="2" type="button">Quick View</button>
+              </div>
+              <div class="product-body">
+                <div class="product-top-row">
+                  <span class="product-category">Timepieces &amp; Audio</span>
+                  <span class="product-rating"><span class="star-gold">&#9733;</span> 5.0</span>
+                </div>
+                <h3 class="product-title">Meridian Chronograph Watch</h3>
+                <p class="product-excerpt">Obsidian dial mechanical chronograph framed in brushed gold and leather strap.</p>
+                <div class="product-footer">
+                  <span class="product-price">$890.00</span>
+                  <button class="add-btn" data-add-id="2" type="button"><span class="add-symbol">+</span> Add to cart</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-category="Timepieces & Audio">
+              <div class="product-media">
+                <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85" alt="Noir Acoustic Over-Ear Headphones" />
+                <span class="product-badge">Editor's Choice</span>
+                <button class="quick-view-trigger" data-quick-view="6" type="button">Quick View</button>
+              </div>
+              <div class="product-body">
+                <div class="product-top-row">
+                  <span class="product-category">Timepieces &amp; Audio</span>
+                  <span class="product-rating"><span class="star-gold">&#9733;</span> 4.9</span>
+                </div>
+                <h3 class="product-title">Noir Acoustic Over-Ear Headphones</h3>
+                <p class="product-excerpt">Anodized obsidian earcups lined with supple memory cushions.</p>
+                <div class="product-footer">
+                  <span class="product-price">$540.00</span>
+                  <button class="add-btn" data-add-id="6" type="button"><span class="add-symbol">+</span> Add to cart</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-category="Timepieces & Audio">
+              <div class="product-media">
+                <img src="https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?auto=format&fit=crop&w=900&q=85" alt="Nocturne Brass Pocket & Desk Clock" />
+                <span class="product-badge">Collector Pick</span>
+                <button class="quick-view-trigger" data-quick-view="12" type="button">Quick View</button>
+              </div>
+              <div class="product-body">
+                <div class="product-top-row">
+                  <span class="product-category">Timepieces &amp; Audio</span>
+                  <span class="product-rating"><span class="star-gold">&#9733;</span> 4.9</span>
+                </div>
+                <h3 class="product-title">Nocturne Brass Pocket &amp; Desk Clock</h3>
+                <p class="product-excerpt">Silent-sweep timepiece set in brushed brass with a deep obsidian dial.</p>
+                <div class="product-footer">
+                  <span class="product-price">$465.00</span>
+                  <button class="add-btn" data-add-id="12" type="button"><span class="add-symbol">+</span> Add to cart</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-category="Timepieces & Audio">
+              <div class="product-media">
+                <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?auto=format&fit=crop&w=900&q=85" alt="Monolith Tube Studio Speaker" />
+                <span class="product-badge">New Release</span>
+                <button class="quick-view-trigger" data-quick-view="13" type="button">Quick View</button>
+              </div>
+              <div class="product-body">
+                <div class="product-top-row">
+                  <span class="product-category">Timepieces &amp; Audio</span>
+                  <span class="product-rating"><span class="star-gold">&#9733;</span> 4.8</span>
+                </div>
+                <h3 class="product-title">Monolith Tube Studio Speaker</h3>
+                <p class="product-excerpt">Warm room-filling acoustic speaker wrapped in acoustic fabric and matte alloy.</p>
+                <div class="product-footer">
+                  <span class="product-price">$620.00</span>
+                  <button class="add-btn" data-add-id="13" type="button"><span class="add-symbol">+</span> Add to cart</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-category="Timepieces & Audio">
+              <div class="product-media">
+                <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=85" alt="Vespera Skeleton Dress Watch" />
+                <span class="product-badge">Limited Edition</span>
+                <button class="quick-view-trigger" data-quick-view="17" type="button">Quick View</button>
+              </div>
+              <div class="product-body">
+                <div class="product-top-row">
+                  <span class="product-category">Timepieces &amp; Audio</span>
+                  <span class="product-rating"><span class="star-gold">&#9733;</span> 5.0</span>
+                </div>
+                <h3 class="product-title">Vespera Skeleton Dress Watch</h3>
+                <p class="product-excerpt">Open-worked mechanical dress watch with gold-toned bridges and leather strap.</p>
+                <div class="product-footer">
+                  <span class="product-price">$1,120.00</span>
+                  <button class="add-btn" data-add-id="17" type="button"><span class="add-symbol">+</span> Add to cart</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-category="Timepieces & Audio">
+              <div class="product-media">
+                <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=900&q=85" alt="Aura Wireless Earbuds & Brass Case" />
+                <span class="product-badge">Bestseller</span>
+                <button class="quick-view-trigger" data-quick-view="20" type="button">Quick View</button>
+              </div>
+              <div class="product-body">
+                <div class="product-top-row">
+                  <span class="product-category">Timepieces &amp; Audio</span>
+                  <span class="product-rating"><span class="star-gold">&#9733;</span> 4.8</span>
+                </div>
+                <h3 class="product-title">Aura Wireless Earbuds &amp; Brass Case</h3>
+                <p class="product-excerpt">Compact true-wireless earbuds housed in a brushed brass and obsidian charging case.</p>
+                <div class="product-footer">
+                  <span class="product-price">$295.00</span>
+                  <button class="add-btn" data-add-id="20" type="button"><span class="add-symbol">+</span> Add to cart</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- CATEGORY 3: HOME & LIVING -->
+        <section class="category-block" aria-label="Home & Living">
+          <div class="category-block-header">
+            <h3 class="category-block-title">Home &amp; Living</h3>
+            <span class="category-block-count">6 items</span>
+          </div>
+          <div class="product-grid">
+            <article class="product-card" data-category="Home & Living">
+              <div class="product-media">
+                <img src="https://images.unsplash.com/photo-1580301762395-21ce84d00bc6?auto=format&fit=crop&w=900&q=85" alt="Cashmere & Silk Bouclé Throw" />
+                <span class="product-badge">Nunuzi Favorite</span>
+                <button class="quick-view-trigger" data-quick-view="3" type="button">Quick View</button>
+              </div>
+              <div class="product-body">
+                <div class="product-top-row">
+                  <span class="product-category">Home &amp; Living</span>
+                  <span class="product-rating"><span class="star-gold">&#9733;</span> 4.8</span>
+                </div>
+                <h3 class="product-title">Cashmere &amp; Silk Bouclé Throw</h3>
+                <p class="product-excerpt">Woven from unbleached cashmere and raw silk with hand-twisted fringe.</p>
+                <div class="product-footer">
+                  <span class="product-price">$340.00</span>
+                  <button class="add-btn" data-add-id="3" type="button"><span class="add-symbol">+</span> Add to cart</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-category="Home & Living">
+              <div class="product-media">
+                <img src="https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=900&q=85" alt="Bordeaux Velvet Lounge Armchair" />
+                <span class="product-badge">Made to Order</span>
+                <button class="quick-view-trigger" data-quick-view="4" type="button">Quick View</button>
+              </div>
+              <div class="product-body">
+                <div class="product-top-row">
+                  <span class="product-category">Home &amp; Living</span>
+                  <span class="product-rating"><span class="star-gold">&#9733;</span> 4.9</span>
+                </div>
+                <h3 class="product-title">Bordeaux Velvet Lounge Armchair</h3>
+                <p class="product-excerpt">Deep maroon velvet upholstery set upon a kiln-dried walnut frame.</p>
+                <div class="product-footer">
+                  <span class="product-price">$1,250.00</span>
+                  <button class="add-btn" data-add-id="4" type="button"><span class="add-symbol">+</span> Add to cart</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-category="Home & Living">
+              <div class="product-media">
+                <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85" alt="Sovereign Brass & Walnut Desk Lamp" />
+                <span class="product-badge">Bestseller</span>
+                <button class="quick-view-trigger" data-quick-view="5" type="button">Quick View</button>
+              </div>
+              <div class="product-body">
+                <div class="product-top-row">
+                  <span class="product-category">Home &amp; Living</span>
+                  <span class="product-rating"><span class="star-gold">&#9733;</span> 4.7</span>
+                </div>
+                <h3 class="product-title">Sovereign Brass &amp; Walnut Desk Lamp</h3>
+                <p class="product-excerpt">Architectural task lighting with an unlacquered brass shade and walnut plinth.</p>
+                <div class="product-footer">
+                  <span class="product-price">$420.00</span>
+                  <button class="add-btn" data-add-id="5" type="button"><span class="add-symbol">+</span> Add to cart</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-category="Home & Living">
+              <div class="product-media">
+                <img src="https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?auto=format&fit=crop&w=900&q=85" alt="Venetian Espresso Maker" />
+                <span class="product-badge">Artisanal</span>
+                <button class="quick-view-trigger" data-quick-view="7" type="button">Quick View</button>
+              </div>
+              <div class="product-body">
+                <div class="product-top-row">
+                  <span class="product-category">Home &amp; Living</span>
+                  <span class="product-rating"><span class="star-gold">&#9733;</span> 4.8</span>
+                </div>
+                <h3 class="product-title">Venetian Espresso Maker</h3>
+                <p class="product-excerpt">Precision lever-driven brass boiler machine with walnut portafilter handles.</p>
+                <div class="product-footer">
+                  <span class="product-price">$760.00</span>
+                  <button class="add-btn" data-add-id="7" type="button"><span class="add-symbol">+</span> Add to cart</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-category="Home & Living">
+              <div class="product-media">
+                <img src="https://images.unsplash.com/photo-1603006905393-c22aa4fa7809?auto=format&fit=crop&w=900&q=85" alt="Fluted Travertine & Brass Candle Vessel" />
+                <span class="product-badge">Small Batch</span>
+                <button class="quick-view-trigger" data-quick-view="14" type="button">Quick View</button>
+              </div>
+              <div class="product-body">
+                <div class="product-top-row">
+                  <span class="product-category">Home &amp; Living</span>
+                  <span class="product-rating"><span class="star-gold">&#9733;</span> 4.7</span>
+                </div>
+                <h3 class="product-title">Fluted Travertine &amp; Brass Candle Vessel</h3>
+                <p class="product-excerpt">Hand-carved stone vessel with a warm wax blend of sandalwood and clove.</p>
+                <div class="product-footer">
+                  <span class="product-price">$145.00</span>
+                  <button class="add-btn" data-add-id="14" type="button"><span class="add-symbol">+</span> Add to cart</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="product-card" data-category="Home & Living">
+              <div class="product-media">
+                <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=900&q=85" alt="Maroon Stoneware Tea & Carafe Set" />
+                <span class="product-badge">Nunuzi Favorite</span>
+                <button class="quick-view-trigger" data-quick-view="18" type="button">Quick View</button>
+              </div>
+              <div class="product-body">
+                <div class="product-top-row">
+                  <span class="product-category">Home &amp; Living</span>
+                  <span class="product-rating"><span class="star-gold">&#9733;</span> 4.8</span>
+                </div>
+                <h3 class="product-title">Maroon Stoneware Tea &amp; Carafe Set</h3>
+                <p class="product-excerpt">Glazed burgundy stoneware teapot and matching pouring cups with cork tray.</p>
+                <div class="product-footer">
+                  <span class="product-price">$275.00</span>
+                  <button class="add-btn" data-add-id="18" type="button"><span class="add-symbol">+</span> Add to cart</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+      </div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <h3>No matching pieces found</h3>
+        <p>Try another search word or show all categories again.</p>
+        <button id="resetFiltersBtn" class="btn btn-maroon" type="button">Reset Filters</button>
+      </div>
+    </div>
+  </main>
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-logo footer-logo">
+          <span class="brand-main">Nunuzi</span>
+        </div>
+        <p class="footer-about">
+          Curated luxury leather travel pieces, timepieces &amp; audio gear, and refined home living essentials.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Categories</h4>
+        <ul class="footer-links">
+          <li><button data-jump-category="Leather & Travel" type="button">Leather &amp; Travel</button></li>
+          <li><button data-jump-category="Timepieces & Audio" type="button">Timepieces &amp; Audio</button></li>
+          <li><button data-jump-category="Home & Living" type="button">Home &amp; Living</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="footer-heading">Checkout &amp; Delivery</h4>
+        <ul class="footer-links">
+          <li><span>Apple Pay, Mobile Money &amp; Cash on Delivery</span></li>
+          <li><span>GPS Location &amp; Address Delivery</span></li>
+          <li><span>Free Shipping Over $250</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Nunuzi. All rights reserved.</span>
+    </div>
+  </footer>
+
+  <!-- Quick-View Modal -->
+  <div id="quickViewModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button id="closeQuickViewBtn" class="modal-close" type="button" aria-label="Close modal">&times;</button>
+      <div class="modal-body-grid">
+        <div class="modal-image-wrap">
+          <img id="modalImg" src="" alt="" />
+        </div>
+        <div class="modal-details">
+          <span id="modalCategory" class="product-category"></span>
+          <h2 id="modalTitle" class="modal-title"></h2>
+          <div class="modal-meta">
+            <span id="modalPrice" class="modal-price"></span>
+            <span id="modalRating" class="product-rating"></span>
+          </div>
+          <p id="modalDesc" class="modal-desc"></p>
+          <div class="modal-specs-box">
+            <h4>Specifications</h4>
+            <ul id="modalSpecs" class="modal-specs-list"></ul>
+          </div>
+          <button id="modalAddToCartBtn" class="btn btn-maroon btn-full" type="button">
+            <span class="add-symbol">+</span> Add to cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shopping cart Drawer -->
+  <div id="cartDrawerBackdrop" class="drawer-backdrop hidden">
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping cart">
+      <div class="drawer-header">
+        <div>
+          <h3>Your cart</h3>
+          <span id="drawerItemCount" class="drawer-sub">0 items</span>
+        </div>
+        <button id="closeCartBtn" class="modal-close" type="button" aria-label="Close cart">&times;</button>
+      </div>
+
+      <div class="shipping-bar-wrap">
+        <p id="shippingProgressText" class="shipping-text"></p>
+        <div class="shipping-track">
+          <div id="shippingProgressFill" class="shipping-fill"></div>
+        </div>
+      </div>
+
+      <div id="cartItemsContainer" class="cart-items-list"></div>
+
+      <div id="emptyCartCheckoutBar" class="drawer-footer">
+        <button id="emptyCheckoutBtn" class="btn btn-outline-dark btn-full" type="button">Checkout</button>
+      </div>
+
+      <div id="cartFooter" class="drawer-footer hidden">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal" class="tabular">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Estimated Shipping</span>
+          <span id="cartShipping" class="tabular">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span>Estimated Tax (8%)</span>
+          <span id="cartTax" class="tabular">$0.00</span>
+        </div>
+        <div class="summary-row summary-total">
+          <span>Total</span>
+          <span id="cartTotal" class="tabular">$0.00</span>
+        </div>
+        <button id="openCheckoutBtn" class="btn btn-maroon btn-full" type="button">Proceed to Checkout</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Checkout Modal with Payment Methods & Location Access -->
+  <div id="checkoutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutHeading">
+    <div class="modal-card checkout-card">
+      <button id="closeCheckoutBtn" class="modal-close" type="button" aria-label="Close checkout">&times;</button>
+
+      <div id="checkoutFormView">
+        <span class="section-eyebrow">Nunuzi Checkout</span>
+        <h2 id="checkoutHeading" class="modal-title">Complete Your Order</h2>
+        <p class="checkout-note">Choose your payment method, allow location access for delivery, and place your order.</p>
+
+        <form id="checkoutForm" class="checkout-form">
+          <div class="form-group">
+            <label for="clientName">Full Name</label>
+            <input type="text" id="clientName" required placeholder="Mbabazi Desire" />
+          </div>
+
+          <div class="form-group">
+            <label for="clientEmail">Email or Phone Number</label>
+            <input type="text" id="clientEmail" required placeholder="name@example.com or +256..." />
+          </div>
+
+          <!-- Payment Method Selection -->
+          <div class="form-group">
+            <label>Payment Option</label>
+            <div class="payment-options" role="radiogroup" aria-label="Payment Option">
+              <label class="payment-pill">
+                <input type="radio" name="paymentMethod" value="Apple Pay" checked />
+                <span>Apple Pay</span>
+              </label>
+              <label class="payment-pill">
+                <input type="radio" name="paymentMethod" value="Mobile Money" />
+                <span>Mobile Money</span>
+              </label>
+              <label class="payment-pill">
+                <input type="radio" name="paymentMethod" value="Cash on Delivery" />
+                <span>Cash on Delivery</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Conditional Payment Details -->
+          <div id="mobileMoneyFields" class="form-group hidden">
+            <label for="momoNumber">Mobile Money Number</label>
+            <input type="tel" id="momoNumber" placeholder="e.g. 0770 000 000 / 0700 000 000" />
+          </div>
+
+          <div id="applePayNote" class="payment-helper-box">
+            Ready for instant Apple Pay confirmation at order placement.
+          </div>
+
+          <div id="codNote" class="payment-helper-box hidden">
+            Pay in cash directly to the Nunuzi courier upon delivery.
+          </div>
+
+          <!-- Delivery Address & Location Access -->
+          <div class="form-group">
+            <div class="location-label-row">
+              <label for="clientAddress">Delivery Location / Address</label>
+              <button type="button" id="useLocationBtn" class="location-btn">
+                Use My Location
+              </button>
+            </div>
+            <input type="text" id="clientAddress" required placeholder="Enter street, landmark, or allow GPS location" />
+            <p id="locationStatusText" class="location-status"></p>
+          </div>
+
+          <div class="checkout-total-banner">
+            <span>Order Total</span>
+            <strong id="checkoutFinalTotal" class="tabular">$0.00</strong>
+          </div>
+
+          <button type="submit" class="btn btn-maroon btn-full">Place Order</button>
+        </form>
+      </div>
+
+      <div id="checkoutSuccessView" class="checkout-success hidden">
+        <div class="success-seal">&#10003;</div>
+        <span class="section-eyebrow">Order Confirmed</span>
+        <h2>Thank You for Shopping at Nunuzi</h2>
+        <p id="orderConfirmationText"></p>
+        <button id="continueShoppingBtn" class="btn btn-maroon" type="button">Continue Shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
